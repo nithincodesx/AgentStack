@@ -1,0 +1,14 @@
+.vscode/**
+.vscode-test/**
+.github/**
+test/**
+src/**
+node_modules/**
+!dist/**
+!media/**
+!README.md
+!CHANGELOG.md
+!LICENSE
+tsconfig.json
+vitest.config.ts
+package-lock.json

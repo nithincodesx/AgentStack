@@ -1,0 +1,56 @@
+name: Build VS Code extension
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        # actions/checkout v4.4.0
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+
+      - name: Set up Node.js
+        # actions/setup-node v4.4.0
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: extension/package-lock.json
+
+      - name: Install extension dependencies
+        run: npm ci
+        working-directory: extension
+
+      - name: Gate release on runtime dependency audit
+        run: npm audit --omit=dev
+        working-directory: extension
+
+      - name: Report full dependency audit (non-blocking)
+        run: npm audit || echo "::warning::Full extension dependency audit reported advisories; runtime-only audit is the release gate."
+        working-directory: extension
+
+      - name: Test extension
+        run: npm test
+        working-directory: extension
+
+      - name: Compile extension
+        run: npm run build
+        working-directory: extension
+
+      - name: Package VSIX
+        run: npm run package
+        working-directory: extension
+
+      - name: Upload VSIX artifact
+        # actions/upload-artifact v4.6.2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: agentstack-vscode-extension
+          path: extension/*.vsix
+          if-no-files-found: error

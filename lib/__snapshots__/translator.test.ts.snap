@@ -1,0 +1,128 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`install translator > creates expected install output for claude-code 1`] = `
+{
+  "content": "{
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "<set GITHUB_PERSONAL_ACCESS_TOKEN>"
+      }
+    }
+  }
+}",
+  "filename": "claude_desktop_config.json",
+}
+`;
+
+exports[`install translator > creates expected install output for codex 1`] = `
+{
+  "content": "[mcp_servers.github]
+command = "npx"
+args = ["-y", "@modelcontextprotocol/server-github"]
+
+[mcp_servers.github.env]
+GITHUB_PERSONAL_ACCESS_TOKEN = "<set GITHUB_PERSONAL_ACCESS_TOKEN>"",
+  "filename": "config.toml",
+}
+`;
+
+exports[`install translator > creates expected install output for copilot 1`] = `
+{
+  "content": "{
+  "servers": {
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "<set GITHUB_PERSONAL_ACCESS_TOKEN>"
+      }
+    }
+  }
+}",
+  "filename": ".vscode/mcp.json",
+}
+`;
+
+exports[`install translator > creates expected install output for cursor 1`] = `
+{
+  "content": "{
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "<set GITHUB_PERSONAL_ACCESS_TOKEN>"
+      }
+    }
+  }
+}",
+  "filename": ".cursor/mcp.json",
+}
+`;
+
+exports[`install translator > creates expected install output for windsurf 1`] = `
+{
+  "content": "{
+  "mcpServers": {
+    "github": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-github"
+      ],
+      "env": {
+        "GITHUB_PERSONAL_ACCESS_TOKEN": "<set GITHUB_PERSONAL_ACCESS_TOKEN>"
+      }
+    }
+  }
+}",
+  "filename": "mcp_config.json",
+}
+`;
+
+exports[`install translator > creates the skill install path for claude-code 1`] = `
+{
+  "filename": ".claude/skills/pdf-processing/SKILL.md",
+  "instructions": "Place the skill at .claude/skills/pdf-processing/SKILL.md. Keep any referenced files beside the SKILL.md file and verify them before use.",
+}
+`;
+
+exports[`install translator > creates the skill install path for codex 1`] = `
+{
+  "filename": ".agents/skills/pdf-processing/SKILL.md",
+  "instructions": "Place the skill at .agents/skills/pdf-processing/SKILL.md. Keep any referenced files beside the SKILL.md file and verify them before use.",
+}
+`;
+
+exports[`install translator > creates the skill install path for copilot 1`] = `
+{
+  "filename": ".github/skills/pdf-processing/SKILL.md",
+  "instructions": "Place the skill at .github/skills/pdf-processing/SKILL.md. Keep any referenced files beside the SKILL.md file and verify them before use.",
+}
+`;
+
+exports[`install translator > creates the skill install path for cursor 1`] = `
+{
+  "filename": ".cursor/skills/pdf-processing/SKILL.md",
+  "instructions": "Place the skill at .cursor/skills/pdf-processing/SKILL.md. Keep any referenced files beside the SKILL.md file and verify them before use.",
+}
+`;
+
+exports[`install translator > creates the skill install path for windsurf 1`] = `
+{
+  "filename": ".windsurf/skills/pdf-processing/SKILL.md",
+  "instructions": "Place the skill at .windsurf/skills/pdf-processing/SKILL.md. Keep any referenced files beside the SKILL.md file and verify them before use.",
+}
+`;

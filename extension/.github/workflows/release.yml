@@ -1,0 +1,56 @@
+name: Build VS Code extension
+
+on:
+  workflow_dispatch:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: extension
+    steps:
+      # actions/checkout v4.4.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      # actions/setup-node v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: extension/package-lock.json
+      - run: npm ci
+      - name: Gate release on runtime dependency audit
+        run: npm audit --omit=dev
+      - name: Report full dependency audit (non-blocking)
+        run: npm audit || echo "::warning::Full extension dependency audit reported advisories; runtime-only audit is the release gate."
+      - run: npm test
+      - run: npm run build
+      - run: npm run package
+      # actions/upload-artifact v4.6.2
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: agentstack-skill-checker-vsix
+          path: extension/*.vsix
+          if-no-files-found: error
+
+  publish-release-asset:
+    if: github.event_name == 'release'
+    needs: package
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # actions/download-artifact v4.3.0
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: agentstack-skill-checker-vsix
+          path: artifacts
+      # softprops/action-gh-release v2.6.2
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65
+        with:
+          files: artifacts/*.vsix

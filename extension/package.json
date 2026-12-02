@@ -1,0 +1,84 @@
+{
+  "name": "agentstack-skill-checker",
+  "displayName": "AgentStack Skill Checker",
+  "description": "Check agent skills locally for security, quality, and permissions.",
+  "version": "0.1.0",
+  "publisher": "agentstack",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onLanguage:markdown",
+    "onCommand:agentstack.checkThisSkill",
+    "onCommand:agentstack.checkWorkspaceSkills",
+    "onCommand:agentstack.searchListings"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "agentstack.checkThisSkill",
+        "title": "AgentStack: Check This Skill"
+      },
+      {
+        "command": "agentstack.checkWorkspaceSkills",
+        "title": "AgentStack: Check Workspace Skills"
+      },
+      {
+        "command": "agentstack.searchListings",
+        "title": "AgentStack: Search Listings"
+      }
+    ],
+    "configuration": {
+      "title": "AgentStack",
+      "properties": {
+        "agentstack.enableAutoCheck": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically check the active SKILL.md or Markdown files inside skills folders."
+        },
+        "agentstack.minSeverity": {
+          "type": "string",
+          "enum": [
+            "critical",
+            "high",
+            "medium",
+            "low"
+          ],
+          "default": "low",
+          "description": "Minimum finding severity shown in the Problems panel."
+        },
+        "agentstack.blockInstallOnCritical": {
+          "type": "boolean",
+          "default": true,
+          "description": "Require confirmation before opening install configuration when a score is below 40."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc --noEmit -p tsconfig.json && esbuild src/extension.ts --bundle --platform=node --format=cjs --external:vscode --outfile=dist/extension.js",
+    "build": "npm run compile",
+    "test": "vitest run",
+    "package": "npm run compile && vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.7.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "minimatch": "^11.0.10"
+  }
+}

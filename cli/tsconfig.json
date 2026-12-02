@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "rootDir": "..",
+    "outDir": "dist",
+    "strict": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "noEmit": false,
+    "declaration": false,
+    "incremental": false,
+    "types": ["node"]
+  },
+  "include": [
+    "../lib/checker/analyze.ts",
+    "../lib/checker/github.ts",
+    "../lib/checker/report.ts",
+    "../lib/checker/rules.ts",
+    "../lib/checker/types.ts"
+  ]
+}

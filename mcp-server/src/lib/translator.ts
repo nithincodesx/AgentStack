@@ -1,0 +1,134 @@
+import type { Listing, ToolId } from "../data/listings";
+import { toolLabels } from "../data/listings";
+
+export interface InstallOutput {
+  label: string;
+  filename: string;
+  content: string;
+  instructions: string;
+  available: boolean;
+}
+
+interface ServerConfig {
+  command: string;
+  args: string[];
+  env?: Record<string, string>;
+}
+
+function commandFor(listing: Listing): string {
+  return listing.install.command ?? (listing.install.npmPackage ? `npx -y ${listing.install.npmPackage}` : "");
+}
+
+export function hasInstallCommand(listing: Listing): boolean {
+  return listing.type === "skill" || Boolean(commandFor(listing));
+}
+
+export function getMcpConfigFilename(tool: ToolId): string {
+  const filenames: Record<ToolId, string> = {
+    copilot: ".vscode/mcp.json",
+    cursor: ".cursor/mcp.json",
+    "claude-code": "claude_desktop_config.json",
+    codex: "config.toml",
+    windsurf: "mcp_config.json",
+  };
+  return filenames[tool];
+}
+
+function serverConfig(listing: Listing): ServerConfig {
+  const command = commandFor(listing);
+  const config: ServerConfig = {
+    command: command.startsWith("npx ") ? "npx" : "node",
+    args: command.startsWith("npx ") ? command.slice(4).split(" ") : [command],
+  };
+  if (listing.requiredEnvVars.length) {
+    config.env = Object.fromEntries(listing.requiredEnvVars.map((key) => [key, `<set ${key}>`]));
+  }
+  return config;
+}
+
+export function getSkillPath(slug: string, tool: ToolId): string {
+  const folders: Record<ToolId, string> = {
+    copilot: ".github/skills",
+    cursor: ".cursor/skills",
+    "claude-code": ".claude/skills",
+    codex: ".agents/skills",
+    windsurf: ".windsurf/skills",
+  };
+  return `${folders[tool]}/${slug}/SKILL.md`;
+}
+
+export function translateInstall(listing: Listing, tool: ToolId): InstallOutput {
+  if (listing.type === "skill") {
+    const path = getSkillPath(listing.slug, tool);
+    return {
+      label: toolLabels[tool],
+      filename: path,
+      content: `# Install ${listing.name}\n\n1. Create \`${path.replace("/SKILL.md", "")}\` in your project.\n2. Add the skill's \`SKILL.md\` file at \`${path}\`.\n3. Restart or reload ${toolLabels[tool]} so it discovers the skill.\n`,
+      instructions: `Place the skill at ${path}. Keep any referenced files beside the SKILL.md file and verify them before use.`,
+      available: true,
+    };
+  }
+
+  if (!hasInstallCommand(listing)) {
+    return {
+      label: toolLabels[tool],
+      filename: "Installation details",
+      content: `No verified local install command is available for ${listing.name}.\n\nSource: ${listing.githubUrl}`,
+      instructions: "Review the upstream repository's installation guide before configuring this server. AgentStack will not invent a launch command.",
+      available: false,
+    };
+  }
+
+  const serverName = listing.slug;
+  const server = serverConfig(listing);
+  const env = server.env ?? {};
+  const configs: Record<ToolId, InstallOutput> = {
+    copilot: {
+      label: toolLabels.copilot,
+      filename: ".vscode/mcp.json",
+      content: JSON.stringify({ servers: { [serverName]: server } }, null, 2),
+      instructions: "Add this server to .vscode/mcp.json at your workspace root. Set required secrets in your environment before starting the server.",
+      available: true,
+    },
+    cursor: {
+      label: toolLabels.cursor,
+      filename: ".cursor/mcp.json",
+      content: JSON.stringify({ mcpServers: { [serverName]: server } }, null, 2),
+      instructions: "Add this server to .cursor/mcp.json in your project. Restart Cursor after saving.",
+      available: true,
+    },
+    "claude-code": {
+      label: toolLabels["claude-code"],
+      filename: "claude_desktop_config.json",
+      content: JSON.stringify({ mcpServers: { [serverName]: server } }, null, 2),
+      instructions: "Merge this mcpServers entry into your Claude Desktop config, or add the same server under mcpServers in Claude Code settings.",
+      available: true,
+    },
+    codex: {
+      label: toolLabels.codex,
+      filename: "config.toml",
+      content: `[mcp_servers.${serverName}]\ncommand = "${server.command}"\nargs = [${server.args.map((arg) => JSON.stringify(arg)).join(", ")}]${Object.keys(env).length ? `\n\n[mcp_servers.${serverName}.env]\n${Object.entries(env).map(([key, value]) => `${key} = "${value}"`).join("\n")}` : ""}`,
+      instructions: "Merge this entry into ~/.codex/config.toml. Restart Codex to load the MCP server.",
+      available: true,
+    },
+    windsurf: {
+      label: toolLabels.windsurf,
+      filename: "mcp_config.json",
+      content: JSON.stringify({ mcpServers: { [serverName]: server } }, null, 2),
+      instructions: "Merge this entry into Windsurf's mcp_config.json, then restart Windsurf.",
+      available: true,
+    },
+  };
+  return configs[tool];
+}
+
+export function mergeInstallOutputs(listings: Listing[], tool: ToolId): string {
+  const mcpListings = listings.filter((listing) => listing.type === "mcp");
+  const skillListings = listings.filter((listing) => listing.type === "skill");
+  const servers = mcpListings.reduce<Record<string, ServerConfig>>((result, listing) => {
+    result[listing.slug] = serverConfig(listing);
+    return result;
+  }, {});
+  if (tool === "codex") return mcpListings.map((listing) => translateInstall(listing, tool).content).join("\n\n") || "# No MCP servers selected\n";
+  return JSON.stringify(tool === "copilot" ? { servers } : { mcpServers: servers }, null, 2);
+}
