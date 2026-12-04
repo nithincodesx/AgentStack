@@ -10,7 +10,6 @@ const mcpTools = [
 
 export default function Phase3Showcase() {
   return <section className="section">
-    <div className="page-wrap">
       <div className="section-heading">
         <div><p className="eyebrow">One catalog, in your workflow</p><h2>Bring AgentStack to your editor</h2></div>
         <a className="text-link" href="/mcp-server">Explore the MCP server ↗</a>
@@ -32,6 +31,5 @@ export default function Phase3Showcase() {
           <p>Get a score in the status bar and actionable diagnostics beside the instructions you are reviewing.</p>
         </article>
       </div>
-    </div>
   </section>;
 }
