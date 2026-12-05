@@ -46,6 +46,30 @@ No hosted database. No paid API. No LLM key required for security analysis.
 - **One rule-based checker:** shared across the web app, API, CLI, MCP server, GitHub Action, and VS Code extension. The extension includes a self-contained vendored copy.
 - **Local-first state:** browser stacks and check history stay in local storage unless you explicitly share a report or use a feature that calls a remote service.
 
+## Screenshots
+
+Live site: **[agent-stack-orpin.vercel.app](https://agent-stack-orpin.vercel.app/)** — the screenshots below are live captures of the deployed site.
+
+**Homepage — the trusted agent tools index**
+
+![AgentStack homepage](https://image.thum.io/get/width/1280/crop/800/https://agent-stack-orpin.vercel.app/)
+
+**Browse — search and filter the full catalog**
+
+![Browse the catalog](https://image.thum.io/get/width/1280/crop/800/https://agent-stack-orpin.vercel.app/browse)
+
+**Security checker — know what a skill can do before you install it**
+
+![Security checker](https://image.thum.io/get/width/1280/crop/800/https://agent-stack-orpin.vercel.app/checker)
+
+**MCP server page — connect the catalog to your tool**
+
+![AgentStack MCP server page](https://image.thum.io/get/width/1280/crop/800/https://agent-stack-orpin.vercel.app/mcp-server)
+
+**The AgentStack MCP server's own catalog listing** (trust score 92/100, verified)
+
+![AgentStack MCP listing](https://image.thum.io/get/width/1280/crop/800/https://agent-stack-orpin.vercel.app/listing/agentstack)
+
 ## Browse the catalog
 
 Listings combine useful discovery information with a reviewable access profile:
@@ -181,6 +205,32 @@ node dist/server.js
 ```
 
 The server communicates over stdio; connect your MCP client to the `node` process and the built `dist/server.js`. Client-specific generated config examples are documented on the `/mcp-server` app page and in [`mcp-server/README.md`](mcp-server/README.md).
+
+#### The AgentStack listing
+
+The server is also catalogued in AgentStack itself — [its own listing](https://agent-stack-orpin.vercel.app/listing/agentstack):
+
+- **Type / category:** MCP server · Developer Tools
+- **Trust score:** 92 / 100 · **Verified** · last tested 2026-11-30
+- **Source:** [github.com/nithincodesx/AgentStack](https://github.com/nithincodesx/AgentStack) (the `mcp-server/` folder of this repository)
+- **Permissions:** Network access · scoped
+- **Required environment variables:** None
+- **Tools exposed:** `search_listings`, `get_listing`, `get_install_config`, `check_skill_security`, `check_repo_skill`, `build_stack`, `convert_skill`
+
+The listing's install translator generates the right config format and path per tool (Copilot `.vscode/mcp.json`, Cursor `.cursor/mcp.json`, Claude Code `claude_desktop_config.json`, Codex `config.toml`, Windsurf `mcp_config.json`). The Copilot variant:
+
+```json
+{
+  "servers": {
+    "agentstack": {
+      "command": "npx",
+      "args": ["-y", "@agentstack/mcp-server"]
+    }
+  }
+}
+```
+
+Add this server to `.vscode/mcp.json` at your workspace root and set required secrets in your environment before starting the server. The generated `npx` command becomes available once the npm package is published; until then, run the server from this repository with the build steps above.
 
 ### VS Code extension
 
