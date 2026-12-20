@@ -10,6 +10,8 @@ const links = [
   { href: "/stacks", label: "Stacks" },
   { href: "/converter", label: "Converter" },
   { href: "/trending", label: "Trending" },
+  { href: "/free-apis", label: "Free APIs" },
+  { href: "/video-skills", label: "Video Skills" },
   { href: "/checker", label: "Security checker", checker: true },
   { href: "/mcp-server", label: "MCP server" },
 ];
@@ -27,7 +29,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           </Link>
           <nav className={`nav-links${menuOpen ? " open" : ""}`} aria-label="Main navigation">
             {links.map((link) => (
-              <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined} className={link.checker ? "nav-check" : ""} onClick={() => setMenuOpen(false)}>
+              <Link key={link.href} href={link.href} aria-current={pathname === link.href || pathname.startsWith(`${link.href}/`) ? "page" : undefined} className={link.checker ? "nav-check" : ""} onClick={() => setMenuOpen(false)}>
                 {link.checker && <ShieldAlert className="checker-shield" size={14} aria-hidden="true" />} {link.label}
               </Link>
             ))}
@@ -42,7 +44,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
       <footer className="site-footer">
         <div className="footer-inner">
           <span>AgentStack — tools for agents, without the guesswork.</span>
-          <div className="footer-links"><Link href="/checker">Check a skill</Link><Link href="/docs/api">Checker API</Link><Link href="/github-action">GitHub Action</Link><Link href="/mcp-server">MCP server</Link><Link href="/widget">Widget</Link><Link href="/trending">Trending</Link><Link href="/submit">Submit listing</Link></div>
+          <div className="footer-links"><Link href="/checker">Check a skill</Link><Link href="/docs/api">Checker API</Link><Link href="/github-action">GitHub Action</Link><Link href="/mcp-server">MCP server</Link><Link href="/widget">Widget</Link><Link href="/trending">Trending</Link><Link href="/free-apis">Free APIs</Link><Link href="/video-skills">Video Skills</Link><Link href="/submit">Submit listing</Link></div>
         </div>
       </footer>
     </>
