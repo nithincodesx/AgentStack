@@ -31,7 +31,7 @@
  * Install commands are only emitted when a package name is known from the
  * registry — package names are never invented.
  */
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, unlink, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
@@ -39,7 +39,46 @@ import { listings, categories, type Listing, type ListingType, type Permission, 
 
 const ROOT = process.cwd();
 const CACHE_DIR = path.join(ROOT, ".cache-import");
-const OUTPUT_FILE = path.join(ROOT, "data", "imported.json");
+const DATA_DIR = path.join(ROOT, "data");
+// Catalog is stored as ≤1.5MB chunk files data/imported-1.json … imported-N.json
+// (push size limits); data/listings.ts imports and merges them in order.
+const CHUNK_LIMIT_BYTES = 1_500_000;
+const chunkFile = (index: number) => path.join(DATA_DIR, `imported-${index}.json`);
+
+async function readExistingImported(): Promise<Listing[]> {
+  const merged: Listing[] = [];
+  for (let index = 1; existsSync(chunkFile(index)); index++) {
+    const parsed: unknown = JSON.parse(await readFile(chunkFile(index), "utf8"));
+    if (Array.isArray(parsed)) merged.push(...(parsed as Listing[]));
+  }
+  return merged;
+}
+
+async function writeImportedChunks(slim: unknown[]): Promise<number> {
+  const chunks: unknown[][] = [];
+  let current: unknown[] = [];
+  let size = 2; // "[]"
+  for (const item of slim) {
+    const itemSize = Buffer.byteLength(JSON.stringify(item), "utf8") + 1; // + comma
+    if (current.length && size + itemSize + 1 > CHUNK_LIMIT_BYTES) { // + newline
+      chunks.push(current);
+      current = [];
+      size = 2;
+    }
+    current.push(item);
+    size += itemSize;
+  }
+  if (current.length) chunks.push(current);
+  for (const [index, chunk] of chunks.entries()) {
+    await writeFile(chunkFile(index + 1), `${JSON.stringify(chunk)}\n`, "utf8");
+  }
+  // Remove stale chunks from a previous, larger catalog.
+  for (const name of await readdir(DATA_DIR)) {
+    const match = name.match(/^imported-(\d+)\.json$/);
+    if (match && Number(match[1]) > chunks.length) await unlink(path.join(DATA_DIR, name));
+  }
+  return chunks.length;
+}
 const IMPORT_DATE = new Date().toISOString().slice(0, 10);
 const RECENT_CUTOFF = Date.now() - 18 * 30.44 * 24 * 3600 * 1000;
 const ALL_TOOLS: ToolId[] = ["copilot", "cursor", "claude-code", "codex", "windsurf"];
@@ -271,7 +310,7 @@ async function main(): Promise<void> {
 
   const curatedRepos = new Set(listings.map((l) => l.githubUrl.replace(/\/(tree|blob)\/.*$/, "").replace(/\/$/, "").toLowerCase()));
   let existing: Listing[] = [];
-  try { const parsed: unknown = JSON.parse(await readFile(OUTPUT_FILE, "utf8")); if (Array.isArray(parsed)) existing = parsed as Listing[]; } catch { existing = []; }
+  try { existing = await readExistingImported(); } catch { existing = []; }
   const existingByRepo = new Map(existing.map((l) => [l.githubUrl.replace(/\/$/, "").toLowerCase(), l]));
   const usedSlugs = new Set([...listings.map((l) => l.slug), ...existing.map((l) => l.slug)]);
 
@@ -362,7 +401,8 @@ async function main(): Promise<void> {
       ...(l.type === "mcp" && compatibleTools.length !== ALL_TOOLS.length ? { compatibleTools } : {}),
     };
   });
-  await writeFile(OUTPUT_FILE, `${JSON.stringify(slim)}\n`, "utf8");
+  const chunkCount = await writeImportedChunks(slim);
+  console.log(`Wrote ${slim.length} imported listings to ${chunkCount} chunk file(s) data/imported-1.json … imported-${chunkCount}.json — if the chunk count changed, update the imports in data/listings.ts.`);
   const byType: Record<string, number> = {}; const byCategory: Record<string, number> = {};
   for (const l of [...listings, ...imported]) { byType[l.type] = (byType[l.type] ?? 0) + 1; byCategory[l.category] = (byCategory[l.category] ?? 0) + 1; }
   const report = { date: IMPORT_DATE, stats, curated: listings.length, imported: imported.length, total: listings.length + imported.length, official: imported.filter((l) => l.official).length, verified: [...listings, ...imported].filter((l) => l.verified).length, byType, byCategory, categories: [...categories], warnings };

@@ -1,4 +1,18 @@
-import importedData from "./imported.json";
+// Imported catalog is split into ≤1.5MB chunk files (push size limits);
+// merged here in chunk order — same order/content as the single file was.
+import imported1 from "./imported-1.json";
+import imported2 from "./imported-2.json";
+import imported3 from "./imported-3.json";
+import imported4 from "./imported-4.json";
+import imported5 from "./imported-5.json";
+import imported6 from "./imported-6.json";
+import imported7 from "./imported-7.json";
+import imported8 from "./imported-8.json";
+
+const importedData: unknown[] = [
+  ...imported1, ...imported2, ...imported3, ...imported4,
+  ...imported5, ...imported6, ...imported7, ...imported8,
+];
 import type { Listing, Permission, ToolId } from "@/lib/listing-types";
 
 export type { Listing, ListingType, Permission, ToolId } from "@/lib/listing-types";

@@ -24,9 +24,11 @@ export function AvatarMarquee({ listings }: { listings: Listing[] }) {
     <section className="marquee" aria-label="Most-starred tools in the index">
       <p className="eyebrow marquee-label">Most-starred in the index</p>
       <div className="marquee-viewport">
-        <div className="marquee-track">
-          {row(false)}
-          {row(true)}
+        <div className="marquee-mask">
+          <div className="marquee-track">
+            {row(false)}
+            {row(true)}
+          </div>
         </div>
       </div>
     </section>

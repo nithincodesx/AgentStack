@@ -675,3 +675,19 @@ a.beam-card:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px;
   .pipe-beam { animation: none; display: none; }
   .bento-cell::before { display: none; }
 }
+
+/* Full-bleed section lines: stats + marquee dividers run edge-to-edge
+   (Nithin marked the contained lines stopping short on wide screens).
+   Transparent borders keep exact layout height; pseudo lines sit exactly
+   where the borders were, same colour/weight, no glow. */
+html, body { overflow-x: clip; }
+.stats-strip { position: relative; border-block-color: transparent; }
+.marquee-viewport { position: relative; overflow: visible; border-top-color: transparent; border-bottom-color: transparent; -webkit-mask-image: none; mask-image: none; }
+.marquee-mask { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.stats-strip::before, .stats-strip::after,
+.marquee-viewport::before, .marquee-viewport::after {
+  content: ""; position: absolute; left: 50%; transform: translateX(-50%);
+  width: 100vw; height: 1px; background: var(--line); pointer-events: none;
+}
+.stats-strip::before, .marquee-viewport::before { top: -1px; }
+.stats-strip::after, .marquee-viewport::after { bottom: -1px; }
