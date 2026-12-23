@@ -1,7 +1,12 @@
 import { readFileSync } from "node:fs";
+import { pageMetadata } from "@/lib/seo";
 import { join } from "node:path";
 
-export const metadata = { title: "GitHub Action", description: "Scan SKILL.md files locally in a GitHub Actions runner with AgentStack." };
+export const metadata = pageMetadata({
+  title: "SKILL.md Security Check GitHub Action",
+  description: "Scan SKILL.md files locally in a GitHub Actions runner with AgentStack and block do-not-install verdicts on pull requests.",
+  path: "/github-action",
+});
 
 const workflow = readFileSync(join(process.cwd(), "public", "agentstack-check.yml"), "utf8");
 

@@ -15,7 +15,7 @@
 
 <br />
 
-<img src="public/social-card.png" alt="AgentStack — give your agent the right tools" width="100%" />
+<img src="public/readme-banner.svg" alt="AgentStack — give your agent the right tools. 23,459 MCP servers, Agent Skills and Claude Code plugins, trust-scored and security-checked." width="100%" />
 
 </div>
 
@@ -39,10 +39,10 @@ No hosted database. No paid API. No LLM key required for security analysis.
 
 ## At a glance
 
-- **423 catalog entries in the committed snapshot:** 25 curated listings plus 398 imported entries. The optional importer refreshes public sources.
-- **Two tool types:** MCP servers and Agent Skills written as `SKILL.md`.
+- **23,459 catalog entries in the committed snapshot:** 20,937 MCP servers, 2,055 Agent Skills, and 467 Claude Code plugins (929 verified), from the official MCP Registry and 100+-star GitHub repos. The optional importer refreshes public sources.
+- **Three tool types:** MCP servers, Agent Skills written as `SKILL.md`, and Claude Code plugins.
 - **Five target environments:** GitHub Copilot, Cursor, Claude Code, Codex, and Windsurf.
-- **Eight catalog categories:** Developer Tools, Data & Databases, Web & Browser, Productivity, Security & Testing, Content, Marketing, and Finance.
+- **Twelve catalog categories:** Developer Tools, Web & Browser, Security & Testing, Design & UI, Content, Productivity, DevOps & Cloud, AI & ML, Finance, Data & Databases, Marketing, and Business.
 - **One rule-based checker:** shared across the web app, API, CLI, MCP server, GitHub Action, and VS Code extension. The extension includes a self-contained vendored copy.
 - **Local-first state:** browser stacks and check history stay in local storage unless you explicitly share a report or use a feature that calls a remote service.
 
@@ -80,7 +80,7 @@ Listings combine useful discovery information with a reviewable access profile:
 - **Categories** group listings into Developer Tools, Data & Databases, Web & Browser, Productivity, Security & Testing, Content, Marketing, and Finance.
 - **Trending** shows seeded example check/add aggregates, highest-scoring catalog entries, and risky examples. Usage counts are clearly identified as sample data, not live user telemetry.
 
-The current data snapshot contains **423 entries**. Curated records use editorial trust estimates; imported records are analyzed from public source text. Imported or curated does not mean safe, maintained, or officially endorsed.
+The current data snapshot contains **23,459 entries**. Curated records use editorial trust estimates; imported records are analyzed from public source text. Imported or curated does not mean safe, maintained, or officially endorsed.
 
 ### Supported tools and install locations
 
@@ -280,7 +280,7 @@ flowchart LR
 ```
 
 - **Web:** Next.js 15 App Router, React, TypeScript, and Tailwind CSS.
-- **Catalog:** curated TypeScript listings plus generated `data/imported.json`.
+- **Catalog:** curated TypeScript listings plus generated `data/imported-*.json` chunk files (≤1.5MB each).
 - **Checker:** data-driven TypeScript rules shared by app/API/CLI/MCP, with a vendored extension copy.
 - **Storage:** no database server; stack selections and check history are stored in the user's browser.
 - **External APIs:** public MCP Registry and unauthenticated GitHub REST API are used by the opt-in importer; GitHub content endpoints are used for repository checks. Normal catalog browsing uses committed local data.
@@ -316,7 +316,7 @@ npm run build
 npm run import:listings
 ```
 
-This is an opt-in maintenance command. It fetches from the official MCP Registry and public GitHub search, applies caching/stale-cache fallback, analyzes source text, and updates `data/imported.json`. It requires network access and can be affected by GitHub API limits. The app does not fetch catalog data on each page view.
+This is an opt-in maintenance command. It fetches from the official MCP Registry and public GitHub search, applies caching/stale-cache fallback, analyzes source text, and updates the `data/imported-*.json` catalog chunk files. It requires network access and can be affected by GitHub API limits. The app does not fetch catalog data on each page view.
 
 ## Repository map
 
@@ -336,7 +336,7 @@ app/
 components/                  Shared UI and listing details
 data/
   listings.ts                Listing model and curated entries
-  imported.json              Generated imported catalog snapshot
+  imported-*.json            Generated imported catalog snapshot (chunked, ≤1.5MB each)
 lib/
   checker/                   Rules, analysis, report/share helpers, fixtures
   converter.ts               Deterministic tool-specific conversion

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
@@ -15,10 +16,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const provider = getProvider(slug);
   if (!provider) return {};
   const kindLabel = { free: "free tier", trial: "trial credit", paid: "no free tier", unverified: "free tier unconfirmed" }[provider.kind];
-  return {
-    title: provider.kind === "paid" || provider.kind === "unverified" ? `${provider.name} — ${kindLabel}` : `${provider.name} free tier`,
-    description: `${provider.name}: ${provider.freeTier} (${kindLabel}), ${provider.contextWindow} context, ${provider.modelCount} models, signup by ${provider.signup}. Base URL, code snippets and official pricing link.`,
-  };
+  const title = provider.kind === "paid" || provider.kind === "unverified" ? `${provider.name} — ${kindLabel}` : `${provider.name} free tier`;
+  const description = `${provider.name}: ${provider.freeTier} (${kindLabel}), ${provider.contextWindow} context, ${provider.modelCount} models, signup by ${provider.signup}. Base URL, code snippets and official pricing link.`;
+  return pageMetadata({ title, description, path: `/free-apis/${provider.slug}` });
 }
 
 export default async function FreeApiDetailPage({ params }: { params: Promise<{ slug: string }> }) {

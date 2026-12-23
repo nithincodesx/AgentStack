@@ -19,7 +19,8 @@ export async function generateMetadata({ searchParams }: ReportPageProps): Promi
     title: `Security report: ${report.title}`,
     description,
     robots: { index: false, follow: true },
-    openGraph: { title: `AgentStack report: ${report.title}`, description, type: "article", images: [{ url: image, width: 1200, height: 630 }] },
+    alternates: { canonical: "/checker/report" },
+    openGraph: { title: `AgentStack report: ${report.title}`, description, url: "/checker/report", type: "article", images: [{ url: image, width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", title: `AgentStack report: ${report.title}`, description, images: [image] },
   };
 }

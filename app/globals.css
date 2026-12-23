@@ -691,3 +691,113 @@ html, body { overflow-x: clip; }
 }
 .stats-strip::before, .marquee-viewport::before { top: -1px; }
 .stats-strip::after, .marquee-viewport::after { bottom: -1px; }
+
+/* ============================================================
+   Header GitHub link + site footer (2026-12-23)
+   Delimited block: overrides the original .site-footer /
+   .footer-inner / .footer-links rules above. Flat ink/mint,
+   no glow. Footer borders run full-bleed edge-to-edge while
+   inner content stays on the 1400px header grid.
+   ============================================================ */
+
+/* Header: GitHub repo link at the end of the nav (beside the
+   Submit CTA on desktop, inside the mobile menu on small
+   screens). Icon treatment mirrors the Security checker shield. */
+.nav-links { gap: 22px; }
+.nav-github .github-mark { color: var(--muted); flex: none; transition: color .18s ease; }
+.nav-github:hover .github-mark { color: var(--mint); }
+
+/* Footer shell: full-width, top border spans the viewport. */
+.site-footer { margin-top: 100px; border-top: 1px solid var(--line); background: var(--ink); }
+.footer-inner.footer-main {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(250px, 1.5fr) repeat(3, minmax(150px, 1fr));
+  gap: 40px 48px;
+  align-items: start;
+  justify-content: normal;
+  padding-top: 56px;
+  padding-bottom: 52px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.footer-brand .brand { font-size: 20px; }
+.footer-brand p {
+  margin: 16px 0 0;
+  max-width: 320px;
+  color: #a4aea8;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.footer-col h3 {
+  margin: 2px 0 16px;
+  color: var(--paper);
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+.footer-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+.footer-col a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #aab4ae;
+  font-size: 13px;
+  line-height: 1.3;
+  transition: color .18s ease;
+}
+.footer-col a:hover { color: var(--mint); }
+.footer-link-icon { color: var(--muted); flex: none; transition: color .18s ease; }
+.footer-col a:hover .footer-link-icon { color: var(--mint); }
+.footer-link-ext { color: var(--muted); flex: none; transition: color .18s ease; }
+.footer-col a:hover .footer-link-ext { color: var(--mint); }
+
+/* Bottom bar: separator full-bleed, content on the header grid. */
+.footer-bottom { border-top: 1px solid var(--line); }
+.footer-bottom-inner {
+  width: 100%;
+  max-width: var(--content-max-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding: 18px var(--content-gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 12px;
+}
+.footer-credit { display: flex; align-items: center; gap: 10px 22px; flex-wrap: wrap; }
+.footer-credit a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #aab4ae;
+  transition: color .18s ease;
+}
+.footer-credit a:hover { color: var(--mint); }
+
+@media (max-width: 1020px) {
+  .footer-inner.footer-main { grid-template-columns: repeat(3, minmax(140px, 1fr)); }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-brand p { max-width: 460px; }
+}
+@media (max-width: 900px) {
+  /* Re-assert the tighter nav gap the appended base rule would
+     otherwise override at this width. */
+  .nav-links { gap: 13px; }
+}
+@media (max-width: 680px) {
+  .nav-links { gap: 15px; }
+  .footer-inner.footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 34px 28px;
+    padding-top: 42px;
+    padding-bottom: 40px;
+    align-items: start;
+    flex-direction: initial;
+  }
+  .footer-bottom-inner { flex-direction: column; align-items: flex-start; }
+}

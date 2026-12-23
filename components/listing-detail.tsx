@@ -68,7 +68,7 @@ export function ListingDetail({ listing }: { listing: Listing }) {
   return (
     <div className="page-wrap">
       <header className="detail-hero">
-        <div className="breadcrumbs"><Link href="/browse"><ArrowLeft size={13} aria-hidden="true" /> Directory</Link><span>/</span><span>{listing.category}</span><span>/</span><span>{typeLabels[listing.type]}</span></div>
+        <div className="breadcrumbs"><Link href="/browse"><ArrowLeft size={13} aria-hidden="true" /> Directory</Link><span>/</span><Link href={`/browse?category=${encodeURIComponent(listing.category)}`}>{listing.category}</Link><span>/</span><Link href={`/browse?type=${listing.type}`}>{typeLabels[listing.type]}</Link><span>/</span><span aria-current="page">{listing.name}</span></div>
         <div className="detail-title-row">
           <div>
             <span className={`type-label ${listing.type}`}>{typeLabels[listing.type]} · {listing.category}{listing.official ? " · Official MCP Registry" : ""}</span>

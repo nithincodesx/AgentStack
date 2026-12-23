@@ -4,21 +4,26 @@ import { SiteShell } from "@/components/site-shell";
 import "./globals.css";
 
 const siteUrl = "https://agent-stack-orpin.vercel.app";
+// Default title/description only: every route sets its own self-canonical
+// (see lib/seo.ts pageMetadata). No canonical here — inheriting "/" told
+// search engines every page was the homepage.
+const defaultTitle = "AgentStack — MCP Servers, Agent Skills & Claude Code Plugins";
+const defaultDescription =
+  "Browse MCP servers, Agent Skills and Claude Code plugins — indexed and trust-scored, with install configs, permissions and a free SKILL.md security checker.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "AgentStack — trusted tools for AI agents", template: "%s · AgentStack" },
-  description: "Every MCP server and Agent Skill. Tested. Scored. One-click install for your tool.",
-  alternates: { canonical: "/" },
+  title: { default: defaultTitle, template: "%s · AgentStack" },
+  description: defaultDescription,
   openGraph: {
-    title: "AgentStack — trusted tools for AI agents",
-    description: "Find, inspect, and install trusted MCP servers and agent skills.",
+    title: defaultTitle,
+    description: defaultDescription,
     url: siteUrl,
     siteName: "AgentStack",
     type: "website",
-    images: [{ url: "/social-card.png", width: 1200, height: 630, alt: "AgentStack: trusted MCP servers and Agent Skills" }],
+    images: [{ url: "/social-card.png", width: 1200, height: 630, alt: "AgentStack: MCP servers, Agent Skills and Claude Code plugins, indexed and trust-scored" }],
   },
-  twitter: { card: "summary_large_image", title: "AgentStack — trusted tools for AI agents", description: "Find, inspect, and install trusted MCP servers and agent skills.", images: ["/social-card.png"] },
+  twitter: { card: "summary_large_image", title: defaultTitle, description: defaultDescription, images: ["/social-card.png"] },
   icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },
   manifest: "/manifest.webmanifest",
 };
@@ -32,8 +37,13 @@ const jsonLd = {
       name: "AgentStack",
       url: siteUrl,
       description:
-        "Trusted directory of MCP servers and Agent Skills for AI coding agents, with trust scores, a SKILL.md security checker, a Free APIs directory and a Video Skills directory.",
+        "Directory of MCP servers, Agent Skills and Claude Code plugins for AI coding agents, indexed and trust-scored, with a SKILL.md security checker, a Free APIs directory and a Video Skills directory.",
       author: { "@id": `${siteUrl}/#author` },
+      potentialAction: {
+        "@type": "SearchAction",
+        target: { "@type": "EntryPoint", urlTemplate: `${siteUrl}/browse?q={search_term_string}` },
+        "query-input": "required name=search_term_string",
+      },
     },
     {
       "@type": "SoftwareApplication",
@@ -43,7 +53,7 @@ const jsonLd = {
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Web",
       description:
-        "Find, inspect, and install trusted MCP servers and agent skills. Every listing is scored; skills can be security-checked before install.",
+        "Find, inspect, and install MCP servers, Agent Skills and Claude Code plugins. Every listing is indexed and trust-scored; skills can be security-checked before install.",
       author: { "@id": `${siteUrl}/#author` },
       sameAs: ["https://github.com/nithincodesx/AgentStack"],
     },

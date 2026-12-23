@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import BookmarkletLink from "@/components/bookmarklet-link";
 import CopyCode from "@/components/copy-code";
 
-export const metadata: Metadata = {
-  title: "Checker Widget & Bookmarklet",
-  description: "Embed the AgentStack skill checker or scan a GitHub skill repository from your bookmarks bar.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "SKILL.md Checker Widget & Bookmarklet",
+  description: "Embed the AgentStack SKILL.md security checker or scan a GitHub skill repository from your bookmarks bar.",
+  path: "/widget",
+});
 
 const iframeSnippet = `<iframe
   src="https://agent-stack-orpin.vercel.app/widget/embed"

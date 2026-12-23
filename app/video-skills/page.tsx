@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import VideoSkillsExplorer from "@/components/video-skills-explorer";
 import { formatStars, videoSkillStats } from "@/data/video-skills";
 
-export const metadata: Metadata = {
-  title: "Video skills for coding agents",
+export const metadata: Metadata = pageMetadata({
+  title: "Video Skills for Coding Agents",
   description: `${videoSkillStats.skills} video skills for Claude Code, Codex and other coding agents — motion graphics, editing, Shorts, AI video prompts — with ${formatStars(videoSkillStats.totalStars)} combined GitHub stars.`,
-  alternates: { canonical: "/video-skills" },
-  openGraph: { url: "/video-skills", type: "website" },
-  twitter: { card: "summary_large_image" },
-};
+  path: "/video-skills",
+});
 
 const faqs = [
   {

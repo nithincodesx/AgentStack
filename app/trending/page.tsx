@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata, SITE_URL } from "@/lib/seo";
 import Link from "next/link";
 import { ListingCard } from "@/components/listing-card";
 import { ListingIcon } from "@/components/listing-icon";
@@ -7,10 +8,11 @@ import { mostCheckedSkills, reportWeekOf, stackAdds } from "@/data/trending";
 import { analyzeSkill } from "@/lib/checker/analyze";
 import { maliciousFixture, riskyFixture } from "@/lib/checker/fixtures";
 
-export const metadata: Metadata = {
-  title: "Trending Agent Tools",
-  description: "Explore popular skill checks, trusted listings, stack favorites, and risky skills flagged by AgentStack.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Trending MCP Servers & Agent Skills",
+  description: "Explore popular skill checks, highest-trust MCP servers and Agent Skills, stack favorites, and risky skills flagged by AgentStack.",
+  path: "/trending",
+});
 
 function TrendList({ entries, metric }: { entries: { slug: string; value: number }[]; metric: string }) {
   return <ol className="trend-list">
@@ -35,7 +37,20 @@ export default function TrendingPage() {
   const risky = analyzeSkill(riskyFixture);
   const riskyListings = [...allListings].filter((listing) => listing.trustScore < 60).sort((a, b) => a.trustScore - b.trustScore).slice(0, 6);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: "Highest trust score listings on AgentStack",
+    itemListElement: topTrust.map((listing, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: listing.name,
+      url: `${SITE_URL}/listing/${listing.slug}`,
+    })),
+  };
+
   return <main className="page-wrap">
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
     <header className="page-head">
       <p className="eyebrow">Discovery · Week of {reportWeekOf}</p>
       <h1>Trending</h1>

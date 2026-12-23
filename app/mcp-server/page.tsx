@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { getListing, toolLabels, type ToolId } from "@/data/listings";
 import { translateInstall } from "@/lib/translator";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "AgentStack MCP Server",
   description: "Install the AgentStack MCP server and use its catalog, stack, converter, and security-checking tools from your AI coding tool.",
-};
+  path: "/mcp-server",
+});
 
 const toolDescriptions = [
   ["search_listings", "Search the full catalog by query, listing type, category, target tool, and minimum trust score."],

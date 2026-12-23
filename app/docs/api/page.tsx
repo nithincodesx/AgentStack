@@ -1,4 +1,10 @@
-export const metadata = { title: "Checker API", description: "Use AgentStack's public static skill checker from an API or script." };
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "SKILL.md Checker API",
+  description: "Use AgentStack's public static SKILL.md security checker from an API or script — no account or API key required.",
+  path: "/docs/api",
+});
 
 const skillExample = `curl -X POST https://agent-stack-orpin.vercel.app/api/check \\
   -H "Content-Type: application/json" \\

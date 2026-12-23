@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import FreeApisExplorer from "@/components/free-apis-explorer";
 import { freeApiStats } from "@/data/free-apis";
 
-export const metadata: Metadata = {
-  title: "Free AI APIs and models",
+export const metadata: Metadata = pageMetadata({
+  title: "Free AI APIs and Models",
   description: `Every free way to run an AI model: ${freeApiStats.freeTiers} verified free tiers, ${freeApiStats.trials} trial credits, plus ${freeApiStats.notFree} popular providers with no free tier (or unconfirmed), labelled honestly — checked against official pricing/docs, plus local runtimes that need no account.`,
-  alternates: { canonical: "/free-apis" },
-  openGraph: { url: "/free-apis", type: "website" },
-  twitter: { card: "summary_large_image" },
-};
+  path: "/free-apis",
+});
 
 const faqs = [
   {

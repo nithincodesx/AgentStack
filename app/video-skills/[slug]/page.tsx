@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, ShieldAlert } from "lucide-react";
@@ -14,10 +15,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const skill = getVideoSkill(slug);
   if (!skill) return {};
-  return {
+  return pageMetadata({
     title: `${skill.name} — video skill`,
     description: `${skill.description} ${formatStars(skill.stars)} GitHub stars. Works with ${skill.worksWith.join(", ") || "coding agents"}.`,
-  };
+    path: `/video-skills/${skill.slug}`,
+  });
 }
 
 export default async function VideoSkillDetailPage({ params }: { params: Promise<{ slug: string }> }) {

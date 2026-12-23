@@ -12,6 +12,16 @@ import { BentoFeatures } from "@/components/bento-features";
 import { SectionTitle } from "@/components/section-title";
 import { freeApiStats } from "@/data/free-apis";
 import { formatStars, videoSkillStats } from "@/data/video-skills";
+import { pageMetadata, SITE_URL } from "@/lib/seo";
+
+const catalogCount = allListings.length.toLocaleString("en-US");
+
+export const metadata = pageMetadata({
+  title: `${catalogCount} MCP Servers, Agent Skills & Claude Code Plugins · AgentStack`,
+  description: `Browse ${catalogCount} MCP servers, Agent Skills and Claude Code plugins — indexed and trust-scored, with install configs, permissions and a free SKILL.md security checker.`,
+  path: "/",
+  absoluteTitle: true,
+});
 
 
 function formatCount(value: number) {
@@ -92,8 +102,33 @@ export default function HomePage() {
   ];
 
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ItemList",
+        name: "Highest trust score listings on AgentStack",
+        itemListElement: highestTrust.map((listing, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: listing.name,
+          url: `${SITE_URL}/listing/${listing.slug}`,
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: homeFaqs.map((faq) => ({
+          "@type": "Question",
+          name: faq.q,
+          acceptedAnswer: { "@type": "Answer", text: faq.a },
+        })),
+      },
+    ],
+  };
+
   return (
     <div className="page-wrap">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <section className="hero">
         <div className="hero-grid">
           <div>
