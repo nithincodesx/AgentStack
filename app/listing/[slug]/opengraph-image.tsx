@@ -1,7 +1,10 @@
 import { ImageResponse } from "next/og";
 import { getListing } from "@/data/listings";
 
-export const runtime = "edge";
+// Node runtime: this route imports the full 23k-listing catalog, which
+// exceeds Vercel's 1MB Edge Function limit (was 2.85MB). ImageResponse
+// is supported on Node in Next 15, keeping per-listing OG images for all.
+export const runtime = "nodejs";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
