@@ -4,7 +4,7 @@ import { freeApiProviders } from "@/data/free-apis";
 import { videoSkills } from "@/data/video-skills";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://agentstack.dev";
+  const base = "https://agent-stack-orpin.vercel.app";
   return [
     { url: base, changeFrequency: "weekly", priority: 1 },
     { url: `${base}/browse`, changeFrequency: "weekly", priority: 0.9 },

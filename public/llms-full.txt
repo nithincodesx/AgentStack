@@ -1,0 +1,90 @@
+# AgentStack — full reference for AI assistants
+
+> AgentStack is a trusted directory of MCP servers and Agent Skills for AI coding agents (Claude Code, Codex, Cursor, Copilot, Windsurf): 423 catalog listings with trust scores and one-click install configs, a SKILL.md security checker, a Free APIs directory (25 providers: 14 verified free tiers, 5 trial credits, 6 labelled no-free-tier/unconfirmed, plus 9 local runtimes), and a Video Skills directory (40 curated agent video skills from GitHub). Built by Nithinkrishna T D (nithincodesx).
+
+## Key pages
+
+- [Home](https://agent-stack-orpin.vercel.app/): Overview: catalog size, average trust score, featured tools.
+- [Browse the catalog](https://agent-stack-orpin.vercel.app/browse): Search and filter 423 MCP servers and Agent Skills by category, tool compatibility and trust score.
+- [Security checker](https://agent-stack-orpin.vercel.app/checker): Scan a SKILL.md in the browser: line-by-line findings, detected permissions, trust score out of 100.
+- [Free APIs](https://agent-stack-orpin.vercel.app/free-apis): Every free way to run an AI model: 14 verified free tiers, 5 trial credits, 6 labelled not-free, 9 local runtimes; limits verified against official docs 2026-12-20.
+- [Video Skills](https://agent-stack-orpin.vercel.app/video-skills): 40 skills and toolkits that teach coding agents to edit, animate, caption and generate video, ranked by GitHub stars.
+- [Stack Builder](https://agent-stack-orpin.vercel.app/stacks): Assemble a preset or custom stack of MCP servers and skills and export install configs.
+- [Trending](https://agent-stack-orpin.vercel.app/trending): Trending MCP servers and Agent Skills.
+- [Skill Converter](https://agent-stack-orpin.vercel.app/converter): Convert a skill between agent formats (Claude Code, Codex, Cursor, Copilot, Windsurf).
+- [AgentStack MCP Server](https://agent-stack-orpin.vercel.app/mcp-server): Use AgentStack's catalog, stack, converter and security-checking tools from inside your AI coding tool via MCP.
+- [Checker API docs](https://agent-stack-orpin.vercel.app/docs/api): HTTP API for the SKILL.md security checker, for CI and automation.
+- [GitHub repository](https://github.com/nithincodesx/AgentStack): Source code for AgentStack.
+
+## How trust scoring and the security checker work
+
+Every catalog listing carries a trust score out of 100 and a verified flag; 25 listings are hand-curated and verified, the rest are imported with static directory estimates. The security checker (https://agent-stack-orpin.vercel.app/checker) statically scans a SKILL.md and its scripts in the browser and reports line-by-line findings, detected permissions (filesystem, shell, network, browser, database), an estimated token count, per-tool compatibility, and a trust score with a verdict. It is a static rule-based checker, not a guarantee of safety. The same checker is available as an HTTP API (https://agent-stack-orpin.vercel.app/docs/api) and through the AgentStack MCP server (https://agent-stack-orpin.vercel.app/mcp-server).
+
+## Free APIs directory (https://agent-stack-orpin.vercel.app/free-apis)
+
+25 providers, checked against official pricing/docs on 2026-12-20. Kinds: free = verified recurring free tier, trial = one-off trial credit, paid = no free tier, unverified = free tier could not be confirmed. Paid/unverified providers get no free-tier score and sort last. Each provider has a detail page at https://agent-stack-orpin.vercel.app/free-apis/<slug> with rate limits, context window, signup friction, base URL and copy-paste Python/JS snippets. Most providers are OpenAI-compatible: swap the base URL and API key in the OpenAI SDK.
+
+- [Google AI Studio](https://agent-stack-orpin.vercel.app/free-apis/google-ai-studio) — verified free tier: Free tier · 1M context. Gemini family.
+- [Groq](https://agent-stack-orpin.vercel.app/free-apis/groq) — verified free tier: 100 requests/day. fastest inference.
+- [NVIDIA NIM](https://agent-stack-orpin.vercel.app/free-apis/nvidia-nim) — verified free tier: 40 requests/min. biggest catalog.
+- [OpenRouter](https://agent-stack-orpin.vercel.app/free-apis/openrouter) — verified free tier: 25+ models at $0. :free model router.
+- [Vercel AI Gateway](https://agent-stack-orpin.vercel.app/free-apis/vercel-ai-gateway) — verified free tier: Monthly credits. one gateway, many models.
+- [AMD Token Factory](https://agent-stack-orpin.vercel.app/free-apis/amd-radeon-cloud) — verified free tier: Daily points allowance. China-site daily points.
+- [Requesty](https://agent-stack-orpin.vercel.app/free-apis/requesty) — verified free tier: 200 requests/day. router with a free lane.
+- [Cerebras](https://agent-stack-orpin.vercel.app/free-apis/cerebras) — trial credit: $5 credit · 30 days. wafer-scale speed.
+- [Cloudflare Workers AI](https://agent-stack-orpin.vercel.app/free-apis/cloudflare-workers-ai) — verified free tier: 10,000 neurons/day. edge inference.
+- [Cohere](https://agent-stack-orpin.vercel.app/free-apis/cohere) — verified free tier: 1,000 requests/month. Command + embeddings.
+- [ModelScope](https://agent-stack-orpin.vercel.app/free-apis/modelscope) — verified free tier: Free quota (caveat). Qwen home turf.
+- [Z.ai (Zhipu)](https://agent-stack-orpin.vercel.app/free-apis/z-ai) — verified free tier: GLM Flash models free. GLM Flash free.
+- [SambaNova](https://agent-stack-orpin.vercel.app/free-apis/sambanova) — verified free tier: 20 requests/day. fast open models.
+- [OVHcloud AI Endpoints](https://agent-stack-orpin.vercel.app/free-apis/ovhcloud) — verified free tier: Free models, anonymous. no account needed.
+- [Alibaba Model Studio](https://agent-stack-orpin.vercel.app/free-apis/alibaba-model-studio) — trial credit: 1M tokens/model · 90 days. Qwen token grants.
+- [OpenCode Zen](https://agent-stack-orpin.vercel.app/free-apis/opencode-zen) — verified free tier: 6 free models. free models, OpenCode only.
+- [AI21 Labs](https://agent-stack-orpin.vercel.app/free-apis/ai21-labs) — trial credit: $10 credits · 3 months. Jamba credits.
+- [SiliconFlow](https://agent-stack-orpin.vercel.app/free-apis/siliconflow) — trial credit: $1 free credits. $1 starter credit.
+- [Nebius Token Factory](https://agent-stack-orpin.vercel.app/free-apis/nebius) — trial credit: $25 Builder credit. Builder Program credit.
+- [Hugging Face Inference Providers](https://agent-stack-orpin.vercel.app/free-apis/hugging-face) — no free tier (paid): No free tier. every open model, paid.
+- [DeepSeek](https://agent-stack-orpin.vercel.app/free-apis/deepseek) — no free tier (paid): No free tier. cheap, but pay-per-token.
+- [LLM7.io](https://agent-stack-orpin.vercel.app/free-apis/llm7-io) — no free tier (paid): No free tier. pay-as-you-go top-up.
+- [Ollama Cloud](https://agent-stack-orpin.vercel.app/free-apis/ollama-cloud) — no free tier (paid): No free tier. Ollama, hosted — paid.
+- [Mistral AI](https://agent-stack-orpin.vercel.app/free-apis/mistral-ai) — free tier unconfirmed: Free tier unconfirmed. free tier unconfirmed.
+- [Nscale](https://agent-stack-orpin.vercel.app/free-apis/nscale) — free tier unconfirmed: Free tier unconfirmed. free tier unconfirmed.
+
+Local runtimes (no account, run on your own machine):
+
+- Ollama (CLI + server) — One command and the model runs locally. OpenAI-compatible base URL: http://localhost:11434/v1
+- LM Studio (Desktop app) — Discover, download and chat in a GUI. OpenAI-compatible base URL: http://localhost:1234/v1
+- llama.cpp (Engine) — The engine everything else builds on. OpenAI-compatible base URL: http://localhost:9931/v1
+- Jan (Desktop app) — Open-source, fully offline chat app. OpenAI-compatible base URL: http://localhost:1337/v1
+- GPT4All (Desktop app) — Chat with your documents locally. API server is off by default — enable it in settings. OpenAI-compatible base URL: http://localhost:4891/v1
+- vLLM (Inference server) — Production serving on your own GPU. OpenAI-compatible base URL: http://localhost:8000/v1
+- MLX (Apple Silicon) — Fastest local inference on M-series Macs. OpenAI-compatible base URL: http://localhost:8080/v1
+- llamafile (Single binary) — One file: model + runtime. Download, run. OpenAI-compatible base URL: http://localhost:8080/v1
+- KoboldCpp (Single binary) — llama.cpp tuned for writing and roleplay. OpenAI-compatible base URL: http://localhost:5001/v1
+
+## Video Skills directory (https://agent-stack-orpin.vercel.app/video-skills)
+
+40 video skills and toolkits for coding agents, curated from GitHub on 2026-12-20 across 7 categories (Motion graphics, Video editing, Shorts & Reels, AI video prompts, Animation & 3D, Captions & voice, Toolkits & lists), ranked by GitHub stars (snapshot, will drift). Each has a detail page at https://agent-stack-orpin.vercel.app/video-skills/<slug> with install guidance. Install pattern: clone the repo, copy the skill folder into .claude/skills/ (Claude Code) or .codex/skills/ (Codex), and run it through the AgentStack checker first.
+
+Top video skills by stars:
+- [HyperFrames](https://agent-stack-orpin.vercel.app/video-skills/hyperframes) (heygen-com/hyperframes, 110,857 stars, Toolkits & lists): HeyGen's open-source video editor for agents: write HTML, render MP4, remake existing footage from a prompt.
+- [Video Shotcraft](https://agent-stack-orpin.vercel.app/video-skills/video-shotcraft) (Vincentwei1021/video-shotcraft, 28,066 stars, Motion graphics): Cinematic, editable product promos in Remotion: 124 shot recipe cards, motion previews, beat sync and sound design.
+- [Rea Video](https://agent-stack-orpin.vercel.app/video-skills/rea-video) (JuneYaooo/rea-video, 20,567 stars, Video editing): Reverse-engineers any video shot by shot — filmed, AI-generated or coded — and explains how to remake it.
+- [FFmpeg Skill](https://agent-stack-orpin.vercel.app/video-skills/ffmpeg-skill) (kajisho5/ffmpeg-skill, 18,044 stars, Video editing): Local video editor for coding agents: 41 FFmpeg tools plus an MCP server. Cut, caption, reframe, loudness, platform exports — no cloud, no keys.
+- [OpenCreator](https://agent-stack-orpin.vercel.app/video-skills/opencreator) (krillinai/OpenCreator, 15,146 stars, Toolkits & lists): Creator workspace powered by Codex: download, translate and dub video in 120+ languages, edit with agents in one place.
+- [Stickman Video Director](https://agent-stack-orpin.vercel.app/video-skills/stickman-video-director) (doorlessai/stickman-video-director, 12,827 stars, Shorts & Reels): Turns a script into animated stickman videos for faceless YouTube, Shorts and TikTok: 20+ styles, voiceover, captions, SFX.
+- [YouTube Agent Skill](https://agent-stack-orpin.vercel.app/video-skills/youtube-agent-skill) (Jakeschincariol/youtube-agent-skill, 10,762 stars, Shorts & Reels): Eleven skills that run a YouTube channel: hook-scored scripts, title/thumbnail pairing, retention reading and a Shorts cutter.
+- [Explainer Video](https://agent-stack-orpin.vercel.app/video-skills/explainer-video) (doorlessai/explainer-video, 4,232 stars, Animation & 3D): Recreates the visual styles of 100+ viral explainer channels (Vox, Kurzgesagt, 3Blue1Brown) in pure Three.js and Canvas code.
+- [Awesome Claude Video Skills](https://agent-stack-orpin.vercel.app/video-skills/awesome-claude-video-skills) (zhuyansen/awesome-claude-video-skills, 4,070 stars, Toolkits & lists): Curated index of 180 open-source video skills and toolkits for coding agents, grouped by type and security-graded.
+- [OpenChatCut](https://agent-stack-orpin.vercel.app/video-skills/openchatcut) (0xsline/OpenChatCut, 3,694 stars, Video editing): Local-first conversational video editor: professional multi-track timeline, agent skills, MCP integration, Remotion rendering.
+- [Herk Edit Kit](https://agent-stack-orpin.vercel.app/video-skills/herk-edit-kit) (nateherkai/herk-edit-kit, 3,688 stars, Video editing): Edit videos, reels and Shorts with transcript-driven cuts, storytelling structure and 406 motion-graphics cards.
+- [Awesome Short Drama Skills](https://agent-stack-orpin.vercel.app/video-skills/awesome-short-drama-skills) (UnderleveledBuilder/awesome-short-drama-skills, 3,609 stars, AI video prompts): Curated skills for AI short drama: screenwriting, storyboards and Seedance / Kling / MiniMax video prompts.
+- [Motion Skills](https://agent-stack-orpin.vercel.app/video-skills/motion-skills) (iart-ai/motion-skills, 3,424 stars, Motion graphics): 56 skills that teach your agent motion graphics and video: kinetic type, data-viz, explainers, Reels, WebGL, Manim.
+- [Chengfeng Videocut Skills](https://agent-stack-orpin.vercel.app/video-skills/chengfeng-videocut-skills) (Agentchengfeng/chengfeng-videocut-skills, 3,337 stars, Video editing): A video-editing agent built on Claude Code skills, from a working Chinese creator workflow.
+- [Agent Video Toolkit](https://agent-stack-orpin.vercel.app/video-skills/agent-video-toolkit) (digitalsamba/agent-video-toolkit, 3,097 stars, Toolkits & lists): Make videos with your coding agent — script, AI voiceover, music, clips and render — on open models that cost cents.
+
+## Source and author
+
+- Source: https://github.com/nithincodesx/AgentStack
+- Author: Nithinkrishna T D (GitHub: nithincodesx)
+- Live site: https://agent-stack-orpin.vercel.app

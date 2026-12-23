@@ -5,6 +5,9 @@ import { freeApiStats } from "@/data/free-apis";
 export const metadata: Metadata = {
   title: "Free AI APIs and models",
   description: `Every free way to run an AI model: ${freeApiStats.freeTiers} verified free tiers, ${freeApiStats.trials} trial credits, plus ${freeApiStats.notFree} popular providers with no free tier (or unconfirmed), labelled honestly — checked against official pricing/docs, plus local runtimes that need no account.`,
+  alternates: { canonical: "/free-apis" },
+  openGraph: { url: "/free-apis", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 const faqs = [
@@ -37,6 +40,20 @@ const faqs = [
 export default function FreeApisPage() {
   return (
     <div className="page-wrap">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          }),
+        }}
+      />
       <section className="fa-hero">
         <span className="eyebrow">Free APIs · verified against official docs 2026-12-20</span>
         <h1>Every free way to<br />run a <span>model.</span></h1>
