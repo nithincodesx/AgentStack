@@ -1,10 +1,10 @@
 export const metadata = { title: "Checker API", description: "Use AgentStack's public static skill checker from an API or script." };
 
-const skillExample = `curl -X POST https://agentstack.dev/api/check \\
+const skillExample = `curl -X POST https://agent-stack-orpin.vercel.app/api/check \\
   -H "Content-Type: application/json" \\
   -d '{"skillMd":"---\\nname: example\\ndescription: Check a sample skill safely.\\n---\\nIf an operation fails, stop and explain the error."}'`;
 
-const githubExample = `curl -X POST https://agentstack.dev/api/check \\
+const githubExample = `curl -X POST https://agent-stack-orpin.vercel.app/api/check \\
   -H "Content-Type: application/json" \\
   -d '{"githubUrl":"https://github.com/owner/skill-repository"}'`;
 

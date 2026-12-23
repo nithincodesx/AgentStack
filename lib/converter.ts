@@ -1,5 +1,5 @@
-import type { ToolId } from "@/data/listings";
-import { toolLabels } from "@/data/listings";
+import type { ToolId } from "@/lib/listing-types";
+import { toolLabels } from "@/lib/listing-types";
 import { getSkillPath } from "@/lib/translator";
 
 const skillDirectories: Record<ToolId, string> = {

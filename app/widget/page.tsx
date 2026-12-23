@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 };
 
 const iframeSnippet = `<iframe
-  src="https://agentstack.dev/widget/embed"
+  src="https://agent-stack-orpin.vercel.app/widget/embed"
   title="AgentStack Skill Security Checker"
   width="100%"
   height="480"
@@ -17,8 +17,8 @@ const iframeSnippet = `<iframe
   style="border:0;border-radius:8px"
 ></iframe>`;
 
-const standaloneSnippet = `<div data-agentstack-widget data-api-base="https://agentstack.dev"></div>
-<script src="https://agentstack.dev/widget.js" defer></script>`;
+const standaloneSnippet = `<div data-agentstack-widget data-api-base="https://agent-stack-orpin.vercel.app"></div>
+<script src="https://agent-stack-orpin.vercel.app/widget.js" defer></script>`;
 
 export default function WidgetPage() {
   return <main className="page-wrap">

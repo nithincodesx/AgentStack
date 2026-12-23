@@ -207,7 +207,7 @@ export default function CheckerPage() {
     }
   }
   const badgeColor = report?.score === undefined ? "gray" : report.score >= 90 ? "brightgreen" : report.score >= 70 ? "yellow" : "critical";
-  const badge = report ? `[![AgentStack Skill Score](https://img.shields.io/badge/AgentStack-${report.score}%2F100-${badgeColor})](https://agentstack.dev/checker)` : "";
+  const badge = report ? `[![AgentStack Skill Score](https://img.shields.io/badge/AgentStack-${report.score}%2F100-${badgeColor})](https://agent-stack-orpin.vercel.app/checker)` : "";
 
   return (
     <div className="page-wrap">

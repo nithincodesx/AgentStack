@@ -1,5 +1,5 @@
-import type { Listing, ToolId } from "@/data/listings";
-import { toolLabels } from "@/data/listings";
+import type { Listing, ToolId } from "@/lib/listing-types";
+import { toolLabels } from "@/lib/listing-types";
 
 export interface InstallOutput {
   label: string;
@@ -20,7 +20,7 @@ function commandFor(listing: Listing): string {
 }
 
 export function hasInstallCommand(listing: Listing): boolean {
-  return listing.type === "skill" || Boolean(commandFor(listing));
+  return listing.type === "skill" || listing.type === "plugin" || Boolean(commandFor(listing));
 }
 
 export function getMcpConfigFilename(tool: ToolId): string {
@@ -58,13 +58,26 @@ export function getSkillPath(slug: string, tool: ToolId): string {
 }
 
 export function translateInstall(listing: Listing, tool: ToolId): InstallOutput {
+  if (listing.type === "plugin") {
+    const repoMatch = listing.install.repoUrl.match(/github\.com\/([^/]+\/[^/#]+)/);
+    const repo = repoMatch ? repoMatch[1].replace(/\.git$/, "") : listing.install.repoUrl;
+    return {
+      label: toolLabels[tool],
+      filename: "Claude Code plugin",
+      content: `# In Claude Code:\n/plugin marketplace add ${repo}\n# then browse and install:\n/plugin\n\n# Or clone and load locally:\ngit clone ${listing.install.repoUrl}\nclaude --plugin-dir ./${listing.slug}\n`,
+      instructions: "Plugins install inside Claude Code: add the repo as a marketplace, then pick the plugin from /plugin. Check the repo README for the exact plugin name and any setup it needs.",
+      available: true,
+    };
+  }
   if (listing.type === "skill") {
     const path = getSkillPath(listing.slug, tool);
+    const repoMatch = listing.install.repoUrl.match(/github\.com\/([^/]+\/[^/#]+)/);
+    const oneCommand = repoMatch ? `npx -y skills add ${repoMatch[1].replace(/\.git$/, "")} --skill ${listing.slug} -y` : "";
     return {
       label: toolLabels[tool],
       filename: path,
-      content: `# Install ${listing.name}\n\n1. Create \`${path.replace("/SKILL.md", "")}\` in your project.\n2. Add the skill's \`SKILL.md\` file at \`${path}\`.\n3. Restart or reload ${toolLabels[tool]} so it discovers the skill.\n`,
-      instructions: `Place the skill at ${path}. Keep any referenced files beside the SKILL.md file and verify them before use.`,
+      content: `${oneCommand ? `# One command\n${oneCommand}\n\n` : ""}# Or install manually\n\n1. Create \`${path.replace("/SKILL.md", "")}\` in your project.\n2. Add the skill's \`SKILL.md\` file at \`${path}\`.\n3. Restart or reload ${toolLabels[tool]} so it discovers the skill.\n`,
+      instructions: `${oneCommand ? "Run the one-command install, or place the skill manually" : "Place the skill"} at ${path}. Keep any referenced files beside the SKILL.md file and verify them before use — run it through the AgentStack checker first.`,
       available: true,
     };
   }
@@ -100,8 +113,8 @@ export function translateInstall(listing: Listing, tool: ToolId): InstallOutput 
     "claude-code": {
       label: toolLabels["claude-code"],
       filename: "claude_desktop_config.json",
-      content: JSON.stringify({ mcpServers: { [serverName]: server } }, null, 2),
-      instructions: "Merge this mcpServers entry into your Claude Desktop config, or add the same server under mcpServers in Claude Code settings.",
+      content: `# One command (Claude Code)\nclaude mcp add ${serverName} -- ${server.command} ${server.args.join(" ")}\n\n# Or merge into config JSON\n${JSON.stringify({ mcpServers: { [serverName]: server } }, null, 2)}`,
+      instructions: "Run the claude mcp add command, or merge the mcpServers entry into your Claude Code / Claude Desktop config. Set required secrets in your environment first.",
       available: true,
     },
     codex: {

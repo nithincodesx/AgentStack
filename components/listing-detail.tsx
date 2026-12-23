@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowLeft, BadgeCheck, Check, Copy, ExternalLink, Folder, Globe2, KeyRound, LockKeyhole, Plus, Server, Terminal, X } from "lucide-react";
-import { toolLabels, type Listing, type Permission, type ToolId } from "@/data/listings";
+import { toolLabels, typeLabels, type Listing, type Permission, type ToolId } from "@/lib/listing-types";
+import { ListingIcon } from "@/components/listing-icon";
 import { hasInstallCommand, translateInstall } from "@/lib/translator";
 
 const icons: Record<Permission, typeof Folder> = {
@@ -67,11 +68,11 @@ export function ListingDetail({ listing }: { listing: Listing }) {
   return (
     <div className="page-wrap">
       <header className="detail-hero">
-        <div className="breadcrumbs"><Link href="/browse"><ArrowLeft size={13} aria-hidden="true" /> Directory</Link><span>/</span><span>{listing.category}</span><span>/</span><span>{listing.type === "mcp" ? "MCP server" : "Agent skill"}</span></div>
+        <div className="breadcrumbs"><Link href="/browse"><ArrowLeft size={13} aria-hidden="true" /> Directory</Link><span>/</span><span>{listing.category}</span><span>/</span><span>{typeLabels[listing.type]}</span></div>
         <div className="detail-title-row">
           <div>
-            <span className={`type-label${listing.type === "skill" ? " skill" : ""}`}>{listing.type === "mcp" ? "MCP server" : "Agent skill"} · {listing.category}</span>
-            <h1>{listing.name} {listing.verified && <BadgeCheck style={{ width: 23, color: "var(--mint)", verticalAlign: "middle" }} aria-label="Verified listing" />}</h1>
+            <span className={`type-label ${listing.type}`}>{typeLabels[listing.type]} · {listing.category}{listing.official ? " · Official MCP Registry" : ""}</span>
+            <h1><ListingIcon listing={listing} size={44} className="detail-icon" />{listing.name} {listing.verified && <BadgeCheck style={{ width: 23, color: "var(--mint)", verticalAlign: "middle" }} aria-label="Verified listing" />}</h1>
             <p>{listing.description}</p>
             <div className="hero-actions">
               <a className="button button-small" href={listing.githubUrl} target="_blank" rel="noreferrer"><ExternalLink aria-hidden="true" /> View source on GitHub</a>
@@ -96,7 +97,7 @@ export function ListingDetail({ listing }: { listing: Listing }) {
             </div>
           </section>
           <section className="panel">
-            <h2>{listing.type === "mcp" ? "Tools exposed" : "Skill capabilities"}</h2>
+            <h2>{listing.type === "mcp" ? "Tools exposed" : listing.type === "plugin" ? "Plugin contents" : "Skill capabilities"}</h2>
             <div className="category-list">{listing.toolsExposed.map((item) => <span className="chip" key={item}>{item}</span>)}</div>
           </section>
           <section className="panel mcp-sample">
@@ -128,7 +129,7 @@ export function ListingDetail({ listing }: { listing: Listing }) {
           <section className="panel">
             <h2>Trust score breakdown</h2>
             <div className="risk-bars">{scoreDimensions.map((item) => <div className="risk-bar" key={item.label}><span>{item.label}</span><i><b style={{ width: `${Math.min(100, Math.round(item.value * listing.trustScore / 100))}%` }} /></i><span>{Math.round(item.value * listing.trustScore / 100)}</span></div>)}</div>
-            <p className="stack-note" style={{ marginTop: 13 }}>Imported scores come from static analysis of public source text; curated scores are editorial estimates. Neither is a safety certification. Last checked {listing.lastTested}.</p>
+            <p className="stack-note" style={{ marginTop: 13 }}>Imported scores use a transparent formula — stars (log scale), recent activity, license, official-registry listing and completeness. Curated scores are editorial estimates. Neither is a safety certification. Indexed {listing.lastTested}{listing.pushedAt ? ` · last pushed ${listing.pushedAt}` : ""}{listing.license ? ` · ${listing.license}` : ""}.</p>
           </section>
         </aside>
       </div>

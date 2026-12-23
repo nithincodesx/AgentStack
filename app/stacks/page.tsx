@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { Check, Copy, Download, Plus, Trash2 } from "lucide-react";
-import { allListings, toolLabels, type Listing, type ToolId } from "@/data/listings";
+import { toolLabels, typeLabels, type Listing, type ToolId } from "@/lib/listing-types";
 import { getMcpConfigFilename, hasInstallCommand, mergeInstallOutputs, translateInstall } from "@/lib/translator";
 
 interface StackState {
@@ -33,13 +33,20 @@ export default function StacksPage() {
   const [storageError, setStorageError] = useState("");
   const [copied, setCopied] = useState(false);
   const [addingId, setAddingId] = useState("");
+  const [allListings, setAllListings] = useState<Listing[]>([]);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/catalog").then((r) => r.json()).then((data: Listing[]) => { if (!cancelled) setAllListings(data); }).catch(() => {});
+    return () => { cancelled = true; };
+  }, []);
 
   useEffect(() => {
     try {
       const saved = localStorage.getItem("agentstack-stack");
       if (saved) {
         const parsed = JSON.parse(saved) as Partial<StackState>;
-        setStack({ name: typeof parsed.name === "string" ? parsed.name : emptyStack.name, tool: parsed.tool && parsed.tool in toolLabels ? parsed.tool : emptyStack.tool, ids: Array.isArray(parsed.ids) ? parsed.ids.filter((id): id is string => typeof id === "string" && allListings.some((listing) => listing.id === id && hasInstallCommand(listing))) : [] });
+        setStack({ name: typeof parsed.name === "string" ? parsed.name : emptyStack.name, tool: parsed.tool && parsed.tool in toolLabels ? parsed.tool : emptyStack.tool, ids: Array.isArray(parsed.ids) ? parsed.ids.filter((id): id is string => typeof id === "string") : [] });
       }
     } catch (error) {
       console.error("Could not load saved stack", error);
@@ -68,7 +75,7 @@ export default function StacksPage() {
   function removeListing(id: string) {
     updateStack({ ...stack, ids: stack.ids.filter((item) => item !== id) });
   }
-  const selected = useMemo(() => stack.ids.map((id) => allListings.find((listing) => listing.id === id)).filter((item): item is Listing => Boolean(item)), [stack.ids]);
+  const selected = useMemo(() => stack.ids.map((id) => allListings.find((listing) => listing.id === id)).filter((item): item is Listing => Boolean(item)), [allListings, stack.ids]);
   const exportText = mergeInstallOutputs(selected, stack.tool);
   const installPath = getMcpConfigFilename(stack.tool);
   const filename = installPath.split("/").pop() ?? "mcp.json";
@@ -96,9 +103,9 @@ export default function StacksPage() {
             </div>
             <div style={{ marginTop: 21 }}>
               <div className="section-heading"><div><span className="eyebrow">Selected tools</span><h2>{selected.length} in your stack</h2></div>
-                <div className="stack-controls">{addingId ? <select aria-label="Select listing to add" className="select" value="" onChange={(event) => { const listing = allListings.find((item) => item.id === event.target.value); if (listing) addListing(listing); }}><option value="">Choose a listing…</option>{allListings.filter((listing) => hasInstallCommand(listing) && !stack.ids.includes(listing.id)).map((listing) => <option value={listing.id} key={listing.id}>{listing.name}</option>)}</select> : <button className="button button-small" type="button" onClick={() => setAddingId("open")}><Plus aria-hidden="true" /> Add tool</button>}</div>
+                <div className="stack-controls">{addingId ? <select aria-label="Select listing to add" className="select" value="" onChange={(event) => { const listing = allListings.find((item) => item.id === event.target.value); if (listing) addListing(listing); }}><option value="">Choose a listing…</option>{[...allListings].sort((a, b) => b.stars - a.stars).filter((listing) => hasInstallCommand(listing) && !stack.ids.includes(listing.id)).slice(0, 300).map((listing) => <option value={listing.id} key={listing.id}>{listing.name}</option>)}</select> : <button className="button button-small" type="button" onClick={() => setAddingId("open")}><Plus aria-hidden="true" /> Add tool</button>}</div>
               </div>
-              {!ready ? <div className="empty-state">Loading your saved stack…</div> : selected.length ? selected.map((listing) => <div className="stack-row" key={listing.id}><div><h3>{listing.name}</h3><p>{listing.type === "mcp" ? "MCP server" : "Agent skill"} · {listing.category}</p></div><button className="button button-small button-danger" aria-label={`Remove ${listing.name}`} type="button" onClick={() => removeListing(listing.id)}><Trash2 aria-hidden="true" /> Remove</button></div>) : <div className="empty-state"><h2>Start with a preset</h2><p>Or use Add tool to select individual listings from the directory.</p></div>}
+              {!ready ? <div className="empty-state">Loading your saved stack…</div> : selected.length ? selected.map((listing) => <div className="stack-row" key={listing.id}><div><h3>{listing.name}</h3><p>{typeLabels[listing.type]} · {listing.category}</p></div><button className="button button-small button-danger" aria-label={`Remove ${listing.name}`} type="button" onClick={() => removeListing(listing.id)}><Trash2 aria-hidden="true" /> Remove</button></div>) : <div className="empty-state"><h2>Start with a preset</h2><p>Or use Add tool to select individual listings from the directory.</p></div>}
             </div>
             {storageError && <p className="error-box" role="alert">{storageError}</p>}
           </div>

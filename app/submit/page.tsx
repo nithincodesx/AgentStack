@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Check, Copy, Download, ExternalLink } from "lucide-react";
-import { categories, toolLabels, type ListingType, type ToolId } from "@/data/listings";
+import { categories, toolLabels, typeLabels, type ListingType, type ToolId } from "@/lib/listing-types";
 
 function slugify(value: string) {
   return value.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -50,7 +50,7 @@ export default function SubmitPage() {
     verified: false,
   }), [category, name, parsedRepo, repoUrl, tools, type]);
   const json = JSON.stringify(entry, null, 2);
-  const issueBody = `## Listing submission\n\n**Name:** ${name.trim()}\n**Type:** ${type === "mcp" ? "MCP server" : "Agent skill"}\n**Repository:** ${repoUrl.trim()}\n**Category:** ${category}\n**Compatible tools:** ${tools.map((tool) => toolLabels[tool]).join(", ")}\n\n### Typed JSON entry\n\n\`\`\`json\n${json}\n\`\`\`\n\nPlease verify the source, install steps, permissions, and trust score before publishing.`;
+  const issueBody = `## Listing submission\n\n**Name:** ${name.trim()}\n**Type:** ${typeLabels[type]}\n**Repository:** ${repoUrl.trim()}\n**Category:** ${category}\n**Compatible tools:** ${tools.map((tool) => toolLabels[tool]).join(", ")}\n\n### Typed JSON entry\n\n\`\`\`json\n${json}\n\`\`\`\n\nPlease verify the source, install steps, permissions, and trust score before publishing.`;
   const issueUrl = parsedRepo ? `https://github.com/${encodeURIComponent(parsedRepo.owner)}/${encodeURIComponent(parsedRepo.repo)}/issues/new?${new URLSearchParams({ title: `AgentStack listing: ${name.trim()}`, body: issueBody }).toString()}` : "";
 
   function toggleTool(tool: ToolId) {
@@ -90,7 +90,7 @@ export default function SubmitPage() {
         <form className="panel" onSubmit={validateAndGenerate} noValidate>
           <div className="form-grid">
             <div className="form-field"><label htmlFor="tool-name">Name</label><input className="field" id="tool-name" required minLength={3} value={name} onChange={(event) => setName(event.target.value)} placeholder="e.g. GitHub MCP" /></div>
-            <div className="form-field"><label htmlFor="tool-type">Type</label><select className="select" id="tool-type" value={type} onChange={(event) => setType(event.target.value as ListingType)}><option value="mcp">MCP server</option><option value="skill">Agent skill (SKILL.md)</option></select></div>
+            <div className="form-field"><label htmlFor="tool-type">Type</label><select className="select" id="tool-type" value={type} onChange={(event) => setType(event.target.value as ListingType)}><option value="mcp">MCP server</option><option value="skill">Agent skill (SKILL.md)</option><option value="plugin">Claude Code plugin</option></select></div>
             <div className="form-field full"><label htmlFor="repo-url">Public GitHub repository URL</label><input className="field" type="url" id="repo-url" required value={repoUrl} onChange={(event) => setRepoUrl(event.target.value)} placeholder="https://github.com/owner/repository" /><small>Only public github.com repositories are accepted.</small></div>
             <div className="form-field full"><label htmlFor="category">Category</label><select className="select" id="category" value={category} onChange={(event) => setCategory(event.target.value)}>{categories.map((item) => <option key={item}>{item}</option>)}</select></div>
             <div className="form-field full"><label>Compatible tools</label><div className="check-options">{(Object.keys(toolLabels) as ToolId[]).map((tool) => <label className="check-option" key={tool}><input type="checkbox" checked={tools.includes(tool)} onChange={() => toggleTool(tool)} />{toolLabels[tool]}</label>)}</div></div>

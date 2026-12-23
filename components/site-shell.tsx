@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Layers3, Menu, ShieldAlert, X } from "lucide-react";
+import { Layers3, Menu, ShieldCheck, X } from "lucide-react";
 import { useState } from "react";
 
 const links = [
@@ -30,7 +30,7 @@ export function SiteShell({ children }: { children: React.ReactNode }) {
           <nav className={`nav-links${menuOpen ? " open" : ""}`} aria-label="Main navigation">
             {links.map((link) => (
               <Link key={link.href} href={link.href} aria-current={pathname === link.href || pathname.startsWith(`${link.href}/`) ? "page" : undefined} className={link.checker ? "nav-check" : ""} onClick={() => setMenuOpen(false)}>
-                {link.checker && <ShieldAlert className="checker-shield" size={14} aria-hidden="true" />} {link.label}
+                {link.checker && <ShieldCheck className="checker-shield" size={15} aria-hidden="true" />} {link.label}
               </Link>
             ))}
           </nav>

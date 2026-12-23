@@ -20,6 +20,7 @@
     "cli/dist/**"
   ],
   "dependencies": {
+    "@vercel/analytics": "^2.0.1",
     "lucide-react": "^0.468.0",
     "next": "^15.1.6",
     "react": "^19.0.0",
@@ -29,12 +30,14 @@
     "@types/node": "^22.10.5",
     "@types/react": "^19.0.6",
     "@types/react-dom": "^19.0.3",
-    "autoprefixer": "^10.4.20",
     "agentstack-check": "file:./cli",
+    "autoprefixer": "^10.4.20",
     "postcss": "^8.5.34",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.7.3",
     "vitest": "^4.1.12"
   },
-  "overrides": { "postcss": "^8.5.34" }
+  "overrides": {
+    "postcss": "^8.5.34"
+  }
 }

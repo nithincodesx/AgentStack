@@ -30,7 +30,7 @@ jobs:
         env:
           EXTERNAL_CHECK: ${{ inputs.external-check || 'false' }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          AGENTSTACK_API_URL: https://agentstack.dev
+          AGENTSTACK_API_URL: https://agent-stack-orpin.vercel.app
         run: |
           node <<'NODE'
           const fs = require("node:fs");

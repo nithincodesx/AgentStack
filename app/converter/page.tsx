@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Check, Copy, Download, RefreshCw } from "lucide-react";
-import { toolLabels, type ToolId } from "@/data/listings";
+import { toolLabels, type ToolId } from "@/lib/listing-types";
 import { convertSkill } from "@/lib/converter";
 
 const starter = `---

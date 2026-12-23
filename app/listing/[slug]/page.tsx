@@ -3,8 +3,14 @@ import { notFound } from "next/navigation";
 import { allListings, getListing } from "@/data/listings";
 import { ListingDetail } from "@/components/listing-detail";
 
+export const dynamicParams = true;
+
 export function generateStaticParams() {
-  return allListings.map(({ slug }) => ({ slug }));
+  // Pre-render the top listings; the rest render on demand (catalog is thousands).
+  return [...allListings]
+    .sort((a, b) => Number(b.verified) - Number(a.verified) || b.stars - a.stars)
+    .slice(0, 200)
+    .map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
