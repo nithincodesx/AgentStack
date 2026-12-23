@@ -2,7 +2,7 @@
 
 # AgentStack
 
-### Every MCP server and Agent Skill. Tested. Scored. One-click install for your tool.
+### 23,459 MCP servers, Agent Skills & Claude Code plugins. Trust-scored, security-checked, one-click install.
 
 **A trust-first directory and security toolkit for the tools your AI coding agent can use.**
 
@@ -48,27 +48,27 @@ No hosted database. No paid API. No LLM key required for security analysis.
 
 ## Screenshots
 
-Live site: **[agent-stack-orpin.vercel.app](https://agent-stack-orpin.vercel.app/)** — the screenshots below are live captures of the deployed site.
+Live site: **[agent-stack-orpin.vercel.app](https://agent-stack-orpin.vercel.app/)** — captures of the deployed site.
 
-**Homepage — the trusted agent tools index**
+**Homepage — hero beam: 12 tools beaming into your agent, 23,459 scored**
 
-![AgentStack homepage](https://image.thum.io/get/width/1280/crop/800/https://agent-stack-orpin.vercel.app/)
+![AgentStack homepage](public/screenshots/home.svg)
 
-**Browse — search and filter the full catalog**
+**Browse — search and filter the full 23,459-listing catalog across 12 categories**
 
-![Browse the catalog](https://image.thum.io/get/width/1280/crop/800/https://agent-stack-orpin.vercel.app/browse)
+![Browse the catalog](public/screenshots/browse.svg)
 
 **Security checker — know what a skill can do before you install it**
 
-![Security checker](https://image.thum.io/get/width/1280/crop/800/https://agent-stack-orpin.vercel.app/checker)
+![Security checker](public/screenshots/checker.svg)
 
-**MCP server page — connect the catalog to your tool**
+**Free APIs — 14 verified free tiers and 5 trial credits, labelled honestly**
 
-![AgentStack MCP server page](https://image.thum.io/get/width/1280/crop/800/https://agent-stack-orpin.vercel.app/mcp-server)
+![Free APIs directory](public/screenshots/free-apis.svg)
 
-**The AgentStack MCP server's own catalog listing** (trust score 92/100, verified)
+**Video Skills — 40 agent video skills ranked by GitHub stars**
 
-![AgentStack MCP listing](https://image.thum.io/get/width/1280/crop/800/https://agent-stack-orpin.vercel.app/listing/agentstack)
+![Video Skills directory](public/screenshots/video-skills.svg)
 
 ## Browse the catalog
 
@@ -77,7 +77,7 @@ Listings combine useful discovery information with a reviewable access profile:
 - **MCP servers** describe the tools they expose, environment variables they need, declared permissions, source repository, install command, compatible tools, and trust score.
 - **Agent Skills** describe what the instructions do, the source location, compatible tools, and where the skill belongs in each tool's directory structure.
 - **Search and filters** include tool compatibility, MCP/skill type, category, minimum trust score, verified-only, and sorting.
-- **Categories** group listings into Developer Tools, Data & Databases, Web & Browser, Productivity, Security & Testing, Content, Marketing, and Finance.
+- **Categories** group listings into twelve categories: Developer Tools, Web & Browser, Security & Testing, Design & UI, Content, Productivity, DevOps & Cloud, AI & ML, Finance, Data & Databases, Marketing, and Business.
 - **Trending** shows seeded example check/add aggregates, highest-scoring catalog entries, and risky examples. Usage counts are clearly identified as sample data, not live user telemetry.
 
 The current data snapshot contains **23,459 entries**. Curated records use editorial trust estimates; imported records are analyzed from public source text. Imported or curated does not mean safe, maintained, or officially endorsed.
